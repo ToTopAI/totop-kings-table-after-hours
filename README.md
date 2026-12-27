@@ -22,6 +22,8 @@ python archive/restore.py --set screen
 
 [ProRes 母版与干净底片](https://github.com/ToTopAI/totop-kings-table-after-hours/releases/tag/masters-v1.0.0)
 
+[渲染序列](https://github.com/ToTopAI/totop-kings-table-after-hours/releases/tag/frames-v1.0.0)　·　[底片说明](AfterHours-20261217/renders/README.md)
+
 恢复单组时使用下表中的名称，例如 `python archive/restore.py --set studio,street`。不指定分组时仅恢复放映版。所有已发布分组均可用 `--set all` 一次还原。
 
 | 分组 | 主要内容 | 文件数 | 首次下载 | 默认还原占用 | 硬链接还原占用 |
@@ -33,7 +35,8 @@ python archive/restore.py --set screen
 | capture | 实时演出的原始录制 | 1,041 | 11.38 GiB | 11.39 GiB | 11.38 GiB |
 | tests | 试片、预览帧与检查记录 | 10,534 | 4.18 GiB | 3.56 GiB | 3.53 GiB |
 | masters | ProRes 母片、干净画面和 edit/coda 同名引用 | 32 | 42.69 GiB | 68.21 GiB | 42.69 GiB |
-| **all** | 所有已发布分组 | 13,657 | 67.24 GiB | 98.47 GiB | 68.99 GiB |
+| frames | 16 位渲染底片及原始 PNG 信息 | 5,335 | 60.96 GiB | 60.96 GiB | 60.96 GiB |
+| **all** | 所有已发布分组 | 18,992 | 128.20 GiB | 159.42 GiB | 129.94 GiB |
 
 表中按空目录首次恢复估算。部分附件由多个分组共用，合计已去重。磁盘还需留出临时下载及文件系统所占的空间。剪辑时请保留母片和分轨的相对位置。
 
@@ -42,6 +45,8 @@ python archive/restore.py --set screen
 ~~~sh
 python archive/restore.py --set masters --match "*/masters/19-The-Last-Turn-Portrait-60p.mov"
 ~~~
+
+**渲染底片**　原目录中的 JXL 与同名 pngmap 应成对保留。按镜头取用时，可运行 `python archive/restore.py --set frames --match "*/renders/suite_rattle/*"`。仅还原归档不需要额外依赖。若要在 Windows 下按[原始说明](AfterHours-20261217/renders/README.md)重建 PNG，请先在 Python 环境安装 numpy、opencv-python、Pillow 和支持 JPEG XL 的 imagecodecs，原工作区的工具目录未随项目分发。重建时会另占磁盘空间。
 
 已下载附件可集中放在一个目录，再加 `--from-dir 附件目录` 离线还原。默认按原始路径复制文件，现有内容不一致时会停止。加入 `--link-duplicates` 可节省重复存储，硬链接文件会共享后续修改。
 
