@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>King’s Table · After Hours 选片室</title>
+<style>@font-face{font-family:JK;src:url(release/cinema/Jost.woff2)}
+@font-face{font-family:Roman;src:url(release/cinema/Roman.woff2)}
+@font-face{font-family:Book;src:url(release/cinema/Book.woff2)}
+@font-face{font-family:Script;src:url(release/cinema/Script.woff2);font-style:italic}
+:root{--paper:#fbf1db;--gold:#f1ce8d;--dark:#100f12;--red:#c96761;--dim:#b9b5b0;--line:#e5d2aa22;color:var(--paper);background:var(--dark);font:16px/1.5 JK,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit;cursor:pointer;border:0;color:inherit;background:none;padding:0;text-decoration:none;transition:color .17s ease,background .17s ease,border-color .2s}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #fcda91;outline-offset:5px}button:disabled{opacity:.53;cursor:default}button:not(:disabled):hover,a:hover{color:var(--gold)}[hidden]{display:none!important}
+svg{width:1.35em;height:1.35em;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:middle}button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.zone{margin:auto;width:min(89.5%,1596px)}header,nav,.filters,footer,.transport,.bar,#picks,.downloads,#nav,.actions,.tabs{display:flex;align-items:center}
+header{height:76px;position:relative;z-index:2;justify-content:space-between}header::after{content:"";height:1px;background:linear-gradient(90deg,#d6c0a528,#fff6,#d6c0a528);position:absolute;bottom:0;left:0;right:0;opacity:.51}
+.brand{font:22px/1 Roman;color:var(--paper);letter-spacing:.02em}.brand svg{color:var(--gold);stroke-width:1.37;width:38px;height:38px;margin-top:-9px}
+nav{gap:30px;font-size:13px;letter-spacing:1px}.saved{border:1px solid #ffedbe42;border-radius:42px;padding:9px 17px}.saved b{font:15px JK;color:var(--gold)}
+.saved[aria-pressed=true]{background:#a331411c;border-color:#f29d8b}.saved[aria-pressed=true] svg,.liked svg{fill:#fa897a;color:#fa897a}
+.hero{position:relative;isolation:isolate;margin-top:-76px;overflow:hidden;background:#0f0e12}.panorama{position:absolute;right:0;top:0;height:100%;width:67%;z-index:-2;background-image:url(release/cinema/sky.jpg);background-size:cover;background-position:center 47%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100f12 0%,#100f1200 20%,#100f1200 78%,#0c0910a3 100%),linear-gradient(90deg,#100f12 1%,#100f12 33%,#100f12e6 38%,#100f120d 58%,transparent 81%,#15090b33)}
+.scene{width:56%;min-height:clamp(427px,34vw,620px);padding:clamp(120px,9.7vw,179px) 0 52px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.label{font-size:12px;letter-spacing:.23em;color:var(--gold);display:flex;align-items:center;gap:15px;font-variant-numeric:tabular-nums}.label i{width:41px;height:1px;background:#ceac75a1}
+h1,h2,p{margin:0;font-weight:400}
+h1{font:clamp(86px,8.74vw,161px)/1 Book;letter-spacing:-.056em;margin:.06em 0 .13em -.025em;white-space:nowrap;text-shadow:0 .07em .24em #07070980}
+h1 em{font:italic 1em/1 Script;letter-spacing:-.049em;color:var(--gold)}
+.summary{font-size:14px;color:#d7d0c7;letter-spacing:.07em}.actions{margin-top:30px;gap:23px}.actions button{height:49px;border-radius:32px;font-size:14px;letter-spacing:.04em}
+button.start{background:#f8ddb0;color:#251810;font-weight:600;padding:0 23px 0 18px}.start:not(:disabled):hover{background:#ffebc8;color:#180d0a}.hero2{color:#eee2cf;padding:0 6px}.hero2 svg{width:17px}
+main{position:relative}#shelf{scroll-margin-top:10px}.filters{min-height:76px;justify-content:space-between;margin-bottom:10px;gap:10px}#total{font-size:13px;color:#a7a19e;letter-spacing:.08em;white-space:nowrap}
+#nav{gap:9px;overflow-x:auto;scrollbar-width:none;padding:6px 3px;margin-left:-3px}#nav::-webkit-scrollbar{height:0}
+#nav button{padding:8px 17px;font-size:14px;color:#c5bfb9;letter-spacing:.06em;white-space:nowrap;border-radius:26px;border:1px solid transparent}
+#nav button:first-child{margin-left:1px}#nav button.active{background:#f5e1bf17;color:#f7da9f;border:1px solid #e7c58b50}
+#nav button:hover{border-color:#ffe5c120;color:#fff4db}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 19px}
+.item{position:relative;min-width:0}.card{display:block;text-align:left;width:100%;overflow:visible;border-radius:7px}
+.poster{display:block;position:relative;overflow:hidden;aspect-ratio:9/14.1;background:#201920;border-radius:7px;outline:1px solid #fae6c31a;outline-offset:-1px}
+.poster img{display:block;height:100%;width:100%;object-fit:cover;transition:transform .58s cubic-bezier(.3,.5,.2,1)}.card:hover .poster img{transform:scale(1.055)}
+.poster::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,#0c0b10ed,#0c0b1000 21%,#0c0b1000 80%,#0705075e);pointer-events:none}
+.poster b,.poster time{position:absolute;bottom:11px;z-index:2;color:#fffcf6;text-shadow:0 1px 3px #000;padding:1px 4px;letter-spacing:.05em;font-weight:400;font-size:12px}
+.poster b{left:9px;color:#ffe8b8}.poster time{right:10px;font-size:14px;color:#faf1de}
+.jump{position:absolute;top:50%;left:50%;transform:translate(-50%,-43%);border:1px solid #ffefcc7a;background:#160f16ab;backdrop-filter:blur(6px);border-radius:100%;width:50px;height:50px;display:grid;place-items:center;color:var(--paper);opacity:0;transition:opacity .2s ease,transform .25s ease}.card:hover .jump,.card:focus-visible .jump{opacity:1;transform:translate(-50%,-50%)}
+.like,.dim{border-radius:50%;width:36px;height:36px;border:1px solid #e3d8d637;color:#fff1da;background:#110f124d;backdrop-filter:blur(8px);font-size:14px}.like{position:absolute;right:10px;top:10px;z-index:3;width:32px;height:32px;font-size:12px}
+.like:hover,.dim:hover{border-color:var(--gold);background:#191520b8}.cap{display:flex;font-size:15px;line-height:1.45;letter-spacing:.03em;gap:9px;align-items:baseline;padding-top:12px;white-space:normal}.cap small{font-size:13px;color:#ba9a6f}.english{display:block;font:14px/1.27 JK;color:#9e9a99;margin-top:4px;letter-spacing:.025em}
+#picks{justify-content:space-between;margin:0 0 26px;font-size:13px;color:#aaa2a0}#picks button{color:var(--gold)}#empty{min-height:240px;color:var(--dim);line-height:2;padding:40px 0;text-align:center}footer{margin-top:62px!important;padding:29px 0 56px;border-top:1px solid var(--line);justify-content:space-between;gap:18px;color:#9d9795;font-size:13px;letter-spacing:.05em}footer b{color:#8f735c;padding:0 8px}
+body:has(dialog[open]){overflow:hidden}dialog{background:#1b181c;color:var(--paper);padding:0;border:1px solid #fde5b024;border-radius:15px;overflow:hidden;max-width:95vw;max-height:96dvh;box-shadow:0 35px 90px #010002a3}dialog::backdrop{background:#070509de;backdrop-filter:blur(14px)}
+.box{height:min(87dvh,980px);display:grid;width:min(89vw,1080px);grid-template-columns:minmax(0,1.22fr) minmax(390px,1fr)}.box.wide{width:min(92vw,1570px);grid-template-columns:minmax(0,2.15fr) minmax(375px,1fr);height:clamp(520px,66dvh,940px);max-height:92dvh}
+.screen{height:100%;overflow:hidden;position:relative;isolation:isolate;display:grid;place-items:center;min-height:0;background:#060408}
+.blur{position:absolute;inset:-30px;background-position:center;background-size:cover;filter:blur(27px) brightness(.40) saturate(.8);z-index:-1}
+video{display:block;width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;aspect-ratio:9/16;max-width:49dvh;background:#000}.wide video{aspect-ratio:16/9;max-width:none;height:auto}
+.info{display:flex;flex-direction:column;overflow:hidden;min-height:0}.bar,.transport{padding:18px 28px;gap:11px;flex:none}.bar .label{margin-right:auto;font-size:11px;letter-spacing:.18em}.bar{border-bottom:1px solid var(--line)}.copy-area{padding:26px 30px 21px;overflow-y:auto;flex:auto;scrollbar-width:thin;scrollbar-color:#685b51 #201b1e}
+h2{font-family:"Songti SC","SimSun","Songti",serif;font-size:clamp(25px,2vw,35px);font-weight:600;line-height:1.33}
+#filmEN{font:italic 25px/1.1 Script;color:var(--gold);margin-top:5px}#desc{line-height:1.85;color:#c6bfb9;font-size:14px;margin:16px 0 22px}
+.tabs{gap:10px;flex-wrap:wrap}.tabs button{border-radius:4px;padding:7px 10px;letter-spacing:.02em;font-size:12px;background:#ffffff07;border:1px solid #f8e1b01e}
+.tabs button.active{color:#ffdfa6;border-color:#efcd8261;background:#ede4c50b}
+.downloads{font-size:13px;gap:17px;margin-top:15px;flex-wrap:wrap}.downloads a{color:#d7d2ca}.downloads a:hover{color:#ffdfa6}.mainfile{color:var(--gold)!important}
+#draftNote,#realCode small{font-size:12px;color:#d3a87e;margin-top:13px;line-height:1.7}.captions{border-top:1px solid var(--line);margin-top:24px;padding-top:21px}#apps{gap:20px}#apps button{padding:0 0 5px;background:none;border-radius:0;border:0;border-bottom:1px solid transparent;color:#c0b5af;font-size:14px}#apps button.active{color:var(--gold);border-bottom-color:currentColor}
+#post{font-size:16px;line-height:1.46;margin:15px 0 21px;white-space:pre-wrap;color:#efe5dc;overflow-wrap:anywhere;user-select:text;letter-spacing:.005em}
+#copy{font-size:13px;color:#f3d59f;letter-spacing:.02em}#realCode{margin-top:20px;padding:17px;background:#241f21;border:1px solid #fae2be22;border-radius:7px}#realCode label,#realCode small{display:block;font-size:13px}#code{display:block;width:100%;border:1px solid #f6d8ac39;color:var(--paper);background:#100e10;padding:10px 14px;font:15px JK;margin-top:10px;border-radius:4px}
+.transport{margin-top:auto;justify-content:space-between;border-top:1px solid var(--line);padding-block:13px;font-size:14px}.transport>button{padding:7px}.transport label{display:inline-flex;gap:10px;align-items:center;margin-right:auto;color:#c9c2b5;font-size:13px;cursor:pointer}.transport input{position:absolute;opacity:0}.transport i{width:31px;height:17px;border-radius:20px;background:#5d5554;position:relative}.transport i::after{content:"";width:11px;height:11px;border-radius:50%;background:white;position:absolute;left:3px;top:3px;transition:transform .2s}.transport input:checked+i{background:#efca87}.transport input:checked+i::after{background:#322322;transform:translateX(14px)}.transport input:focus-visible+i{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:1380px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1130px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.zone{width:91%}h1{font-size:9.5vw}#nav{gap:4px}#nav button{padding-inline:13px}.scene{min-height:405px}#footer{text-align:center}.panorama{width:71%;right:-5%}}
+@media(max-width:870px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.scene{min-height:392px;padding-top:121px}.label{font-size:10px}.panorama{width:74%;right:-8%}.hero::before{background:linear-gradient(0deg,#100f12,#100f1200 25%,#100f1200 72%,#09070bd1),linear-gradient(90deg,#100f12 28%,#100f12d9 39%,#100f120e 65%)}nav{gap:17px}.brand{font-size:20px}.filters{flex-direction:column;align-items:flex-start;gap:0;margin-bottom:18px}#nav{max-width:100%}.box,.box.wide{width:93vw;grid-template-columns:minmax(0,1fr) minmax(320px,.92fr)}.bar,.copy-area,.transport{padding-inline:20px}.summary{font-size:13px;line-height:2;max-width:32em}.actions{gap:13px}.actions button{font-size:13px;height:43px}#total{font-size:12px}.english{font-size:13px}}
+@media(max-width:690px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 12px}.brand{font-size:18px}.brand svg{width:32px;height:32px}.brand+nav a{display:none}header{height:65px}.hero{margin-top:-65px}.panorama{top:0;height:min(86vw,443px);width:100%;right:0;background-position:center 48%}.hero::before{background:linear-gradient(0deg,#100f12 1%,#100f12 19%,#100f12b0 35%,#100f1200 57%,#100f1200 77%,#070609c7)}
+.scene{width:100%;min-height:0;padding:clamp(220px,61vw,330px) 0 19px;align-items:center;text-align:center}.summary{font-size:12px;letter-spacing:.015em}.label{font-size:10px;gap:9px}.label i{width:27px}h1{font-size:min(18vw,90px)}.actions{margin-top:17px;gap:17px}.actions button.start{padding-inline:17px}.cap{font-size:14px;gap:6px;padding-top:9px}.saved{padding:6px 13px}#nav{margin-right:-4%;max-width:104%}#nav button{padding:7px 12px;font-size:13px}.filters{min-height:0;gap:6px}.poster b{left:5px;font-size:11px}.poster time{right:5px;font-size:12px}.poster time,.poster b{bottom:7px}footer{flex-wrap:wrap;padding:19px 0 30px;font-size:12px;margin-top:36px!important}#footer{order:3;text-align:left;font-size:11px}.like{top:7px;right:7px;width:29px;height:29px}
+dialog{border:0;border-radius:0;max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;overflow-y:auto}.box,.box.wide{height:auto;height:100dvh;min-height:0;max-height:100dvh;width:100%;grid-template-columns:1fr;grid-template-rows:55dvh minmax(0,1fr)}.box.wide{grid-template-rows:min(56.25vw,45dvh) minmax(0,1fr)}video{width:auto;max-width:100%;height:100%}.wide video{width:100%;height:100%;max-height:100%}.bar{padding:12px 18px 9px}.bar .label{font-size:10px}.dim{width:30px;height:30px}#closebtn{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:5;background:#090505bd;width:37px;height:37px}.copy-area{padding:14px 19px 26px}.info{background:#19171a}.transport{padding:6px 16px max(7px,env(safe-area-inset-bottom))}h2{font-size:24px}#filmEN{font-size:21px}#desc{margin:11px 0 14px;font-size:13px}.downloads{gap:12px}#apps{gap:17px}#apps button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:1330px){#cuts.four{display:grid;grid-template-columns:1fr 1fr;gap:7px}}@media(max-width:690px){.scene .label{visibility:hidden;height:8px}.hero .scene{padding-top:clamp(230px,64vw,339px)}.hero::before{background:linear-gradient(0deg,#100f12 0%,#100f12 24%,#100f12b8 37%,#100f1200 52%,#100f1200 78%,#050308c8)}#nav{padding-right:16px}.summary{font-size:clamp(11px,3.13vw,13px)}}</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" width="0" height="0"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.4a1.1 1.1 0 0 1 1.65-.95L21.1 11a1.16 1.16 0 0 1 0 2L8.45 20.55a1.1 1.1 0 0 1-1.65-.95Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="club" viewBox="0 0 48 48"><path d="M3 32a21 21 0 0 1 42 0L24 42ZM8 29a16.2 16.2 0 0 1 32 0M24 42V12M24 42l-9-28m9 28L7 22m17 20 9-28m-9 28 17-20M24 42 5 30m19 12 19-12M2 45h44M1 34l10 6m36-6-10 6"/></symbol>
+<symbol id="love" viewBox="0 0 24 24"><path d="M12 20.7 3.6 12a5.9 5.9 0 1 1 8.4-8 5.9 5.9 0 1 1 8.4 8Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="14" rx="2.5"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+</defs></svg>
+<div id="view">
+<header class="zone">
+<a href="#" class="brand"><svg><use href="#club"/></svg>King’s Table</a>
+<nav><a href="#shelf">全部短片</a><a id="plan" href="release/social-copy.md" target="_blank">发布文案</a>
+<button class="saved" id="saved"><svg><use href="#love"/></svg><span>已选</span><b id="nlikes">0</b></button></nav>
+</header>
+<section class="hero">
+<div class="panorama" role="img" aria-label="雨夜楼顶，十四张玫瑰牌环绕着一朵金边玫瑰"></div>
+<div class="zone">
+<div class="scene">
+<div class="label">KING’S TABLE <i></i> SHORT FILMS</div>
+<h1>After <em>Hours</em></h1>
+<div class="summary" id="summary"></div>
+<div class="actions"><button class="start" id="hero"><svg><use href="#play"/></svg>最后一个街口</button>
+<button class="hero2" id="roll">连续放映<svg><use href="#next"/></svg></button></div>
+</div>
+</div></section>
+<main id="shelf" class="zone">
+<div class="filters"><div id="nav"></div><div id="total"></div></div>
+<div id="picks" hidden><span>已选短片只记录在本机</span><button id="saveList"><svg><use href="#dl"/></svg>导出选片单</button></div>
+<div class="grid" id="grid"></div>
+<div id="empty" hidden>点影片右上角的心形，把喜欢的短片收在这里。</div>
+</main>
+<footer class="zone"><span>King’s Table <b>·</b> 18+</span><div id="footer"></div><a href="#">返回顶部 ↑</a></footer>
+</div>
+<dialog id="room" aria-labelledby="filmTitle">
+<div class="box">
+<div class="screen" id="screen">
+<div class="blur"></div>
+<video id="player" controls playsinline preload="metadata" controlslist="noremoteplayback"></video>
+</div>
+<div class="info">
+<div class="bar">
+<div class="label" id="filmID"></div>
+<button id="like" class="dim" aria-label="加入或移出选片单"><svg><use href="#love"/></svg></button>
+<button id="closebtn" class="dim" aria-label="关闭视频"><svg><use href="#close"/></svg></button>
+</div>
+<div class="copy-area">
+<div class="title-line"><h2 id="filmTitle"></h2><div id="filmEN" lang="en"></div></div>
+<p id="desc"></p>
+<div id="cuts" class="tabs"></div>
+<div class="downloads"><a id="direct" class="mainfile" download><svg><use href="#dl"/></svg><span></span></a><a id="coverfile" download>封面</a><a id="subtitle" download>英文字幕</a></div>
+<div id="draftNote"></div>
+<div id="realCode" hidden>
+<label for="code">创作者本人的有效推荐码</label>
+<input type="text" id="code" autocapitalize="characters" autocomplete="off" maxlength="12" spellcheck="false" placeholder="6–12 位英文字母或数字">
+<small id="status"></small>
+</div>
+<section class="captions">
+<div id="apps" class="tabs"><button data-app="ig">Instagram</button><button data-app="yt">YouTube</button><button data-app="pin">置顶评论</button></div>
+<p lang="en" id="post" tabindex="0"></p>
+<button id="copy" aria-live="polite"><svg><use href="#ico-copy"/></svg><span>复制文案</span></button>
+</section>
+</div>
+<div class="transport">
+<button aria-label="上一条" id="prev"><svg><use href="#back"/></svg></button>
+<label for="auto"><input type="checkbox" id="auto"><i></i>连播</label>
+<button id="nextbtn">下一条<svg><use href="#next"/></svg></button>
+</div>
+</div>
+</div>
+</dialog>
+<script>const films=[{"id":1,"tag":"palace","title":"Paper Palace","cn":"纸做的宫殿","cat":"奇观","poster":"release/covers/01-Paper-Palace.jpg","hook":"红毯尽头有一层楼不对劲。看窗角先动，还是月亮先露出来。","dur":17.0,"official":true,"pin":"Look at the gold trim on your second watch.","options":[{"title":"竖版","file":"release/01-Paper-Palace.mp4","key":"main","wide":0,"mb":46.6}],"srt":"","instagram":"The top floor just caught a gust of wind.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #3DAnimation #OpticalIllusion","ytTitle":"How thick is this building? | King’s Table","ytBody":"The top floor just caught a gust of wind.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #3DAnimation #OpticalIllusion"},{"id":2,"tag":"city","title":"Midnight Shuffle","cn":"午夜洗牌","cat":"奇观","poster":"previews/covers/02-Midnight-Shuffle.jpg","hook":"一条金线把街道分成两摞。十四栋楼洗过一遍，酒杯还在原位。","dur":16.57,"official":false,"pin":"I kept my eye on the glass. What did you watch?","options":[{"title":"动作样片","file":"previews/02-Midnight-Shuffle.mp4","key":"main","wide":0,"mb":15.2}],"srt":"","instagram":"At midnight, the whole block gets a new address.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #SurrealCGI #CardMagic","ytTitle":"My street shuffles itself at midnight | King’s Table","ytBody":"At midnight, the whole block gets a new address.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #SurrealCGI #CardMagic"},{"id":3,"tag":"rain","title":"Even the Door Bluffs","cn":"倒影先开了门","cat":"奇观","poster":"release/covers/03-Even-the-Door-Bluffs.jpg","hook":"上面的门没动，先传来开门声。静音看一次，再戴耳机看一次。","dur":18.0,"official":true,"pin":"Which side of the water are we on now?","options":[{"title":"竖版","file":"release/03-Even-the-Door-Bluffs.mp4","key":"main","wide":0,"mb":39.4}],"srt":"","instagram":"One door. Two ways in. Watch the puddle.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #FantasyShort #RainyNight","ytTitle":"The reflection opened first | King’s Table","ytBody":"One door. Two ways in. Watch the puddle.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #FantasyShort #RainyNight"},{"id":4,"tag":"witness","title":"The Second Guest","cn":"监控里的第二位客人","cat":"怪谈","poster":"previews/covers/04-The-Second-Guest.jpg","hook":"机位离开墙角的瞬间，观众已经坐下。线索在左下角的数字里。","dur":14.0,"official":false,"pin":"Pause when the camera changes height. Whose seat is that?","options":[{"title":"动作样片","file":"previews/04-The-Second-Guest.mp4","key":"main","wide":0,"mb":6.3}],"srt":"","instagram":"2 AM. No one walked in. Check the guest count.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #MicroHorror #FoundFootage","ytTitle":"This empty bar just counted a second guest | King’s Table","ytBody":"2 AM. No one walked in. Check the guest count.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #MicroHorror #FoundFootage"},{"id":5,"tag":"escape","title":"One Star","cn":"这家店，给一星","cat":"怪谈","poster":"previews/covers/05-One-Star.jpg","hook":"把一条虚构差评拆成两半。木门、消防门和冷库门通往同一张桌子。","dur":13.0,"official":false,"pin":"The missing piece of the water ring gives it away.","options":[{"title":"动作样片","file":"previews/05-One-Star.mp4","key":"main","wide":0,"mb":8.7}],"srt":"","instagram":"★☆☆☆☆ Great drinks. Still looking for the exit.\n\nA fictional one-star review for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #SurrealComedy #ShortFilm","ytTitle":"I tried three exits. I got the same table. | King’s Table","ytBody":"★☆☆☆☆ Great drinks. Still looking for the exit.\n\nA fictional one-star review for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #SurrealComedy #ShortFilm"},{"id":6,"tag":"quick","title":"One Quick Game","cn":"只玩一局","cat":"反转","poster":"previews/covers/06-One-Quick-Game.jpg","hook":"从周五最后两分钟到周一上班，一张牌用了整整一个周末才落桌。","dur":9.0,"official":false,"pin":"How many sunrises did you catch?","options":[{"title":"动作样片","file":"previews/06-One-Quick-Game.mp4","key":"main","wide":0,"mb":3.9}],"srt":"","instagram":"Send this to the friend who says “one quick game.”\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #OneMoreGame #CardGame","ytTitle":"How did it get to Monday? | King’s Table","ytBody":"Send this to the friend who says “one quick game.”\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #OneMoreGame #CardGame"},{"id":7,"tag":"suite","title":"Just Shuffling","cn":"请勿打扰","cat":"反转","poster":"release/covers/07-Just-Shuffling.jpg","hook":"门牌轻颤、丝带抽走、木头敲响。静音时也留得住双关。","dur":14.0,"official":true,"pin":"What did you think it was before the door opened?","options":[{"title":"竖版","file":"release/07-Just-Shuffling.mp4","key":"main","wide":0,"mb":22.0}],"srt":"","instagram":"The room next door at 2 AM. Turn the sound up.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #Cardistry #SoundDesign","ytTitle":"What exactly is going on behind that door? | King’s Table","ytBody":"The room next door at 2 AM. Turn the sound up.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #Cardistry #SoundDesign"},{"id":8,"tag":"theft","title":"The Missing K","cn":"谁偷走了 K","cat":"反转","poster":"previews/covers/08-The-Missing-K.jpg","hook":"招牌上的 K 失窃。那张 Q 每走一步，都要把沉甸甸的赃物往回拽。","dur":13.87,"official":false,"pin":"At what second did you spot the impostor?","options":[{"title":"动作样片","file":"previews/08-The-Missing-K.mp4","key":"main","wide":0,"mb":6.2}],"srt":"","instagram":"A letter is missing. A queen has no alibi.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #VisualComedy #CardTrick","ytTitle":"Who stole the K from King’s Table?","ytBody":"A letter is missing. A queen has no alibi.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #VisualComedy #CardTrick"},{"id":9,"tag":"nope","title":"Open to Nope","cn":"OPEN 变 NOPE","cat":"反转","poster":"previews/covers/09-Open-to-Nope.jpg","hook":"把队伍藏进第一张牌的轮廓里。一声门锁，四个字母翻脸。","dur":7.87,"official":false,"pin":"Four letters. Two very different answers.","options":[{"title":"动作样片","file":"previews/09-Open-to-Nope.mp4","key":"main","wide":0,"mb":4.8}],"srt":"","instagram":"“Table for one.” Sure.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #VisualPun #ClosingTime","ytTitle":"One minute before closing… | King’s Table","ytBody":"“Table for one.” Sure.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #VisualPun #ClosingTime"},{"id":10,"tag":"ice","title":"Ice Bar","cn":"冰块里的酒馆","cat":"奇观","poster":"previews/covers/10-Ice-Bar.jpg","hook":"冰块里亮着灯。跟过吊灯回到吧台，听第二轮冰裂声落在哪里。","dur":12.0,"official":false,"pin":"How many times did it loop before you noticed?","options":[{"title":"动作样片","file":"previews/10-Ice-Bar.mp4","key":"main","wide":0,"mb":7.5}],"srt":"","instagram":"There’s a bar inside the ice. What’s in the glass at that bar?\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #PerfectLoop #MiniatureWorld","ytTitle":"How far into this ice cube can you go? | King’s Table","ytBody":"There’s a bar inside the ice. What’s in the glass at that bar?\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #PerfectLoop #MiniatureWorld"},{"id":11,"tag":"crystal","title":"The Glass Deal","cn":"玻璃发牌机","cat":"怪谈","poster":"previews/covers/11-The-Glass-Deal.jpg","hook":"左右各五张，中间四张。最后别只盯着牌面，桌布上还藏了一张。","dur":12.0,"official":false,"pin":"How many cards landed on each side?","options":[{"title":"动作样片","file":"previews/11-The-Glass-Deal.mp4","key":"main","wide":0,"mb":8.1}],"srt":"","instagram":"Fourteen glass cards. One wrong note. Headphones on.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #GlassArt #SoundDesign","ytTitle":"Should I believe the card or its shadow? | King’s Table","ytBody":"Fourteen glass cards. One wrong note. Headphones on.\n\nA short film for King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #GlassArt #SoundDesign"},{"id":12,"tag":"kings","title":"The Fifth King","cn":"第五张 K","cat":"牌局","poster":"previews/covers/12-The-Fifth-King.jpg","hook":"可复验的第一章牌局。四张 K 都在手里，对面报了两张 K。把决定交给评论区。","dur":15.0,"official":false,"pin":"Lock in your answer before the cards turn over.","options":[{"title":"动作样片","file":"previews/12-The-Fifth-King.mp4","key":"main","wide":0,"mb":6.2}],"srt":"","instagram":"I’m holding all four kings. They just played “two kings.” Call it?\n\nA cinematic reconstruction of a possible opening deal in King’s Table. For adults 18+.\n\n#KingsTable #BluffingGame #CardPuzzle","ytTitle":"I had all four kings. Should I call the bluff? | King’s Table","ytBody":"I’m holding all four kings. They just played “two kings.” Call it?\n\nA cinematic reconstruction of a possible opening deal in King’s Table. For adults 18+.\n\n#Shorts #KingsTable #BluffingGame #CardPuzzle"},{"id":13,"tag":"jewels","title":"Midnight Invitation","cn":"今晚的着装要求","cat":"推荐","poster":"release/covers/13-Midnight-Invitation.jpg","hook":"面向刚进游戏的玩家。免费解锁的是整副牌的外观，片尾留足时间读领取条件。","dur":17.4,"official":true,"pin":"Classic red or midnight black? The design changes the faces and backs. The rules stay the same.","options":[{"title":"竖版","file":"release/13-Midnight-Invitation.mp4","key":"main","wide":0,"mb":34.0}],"srt":"","instagram":"Black and gold, on the house. Sign in and link another player’s valid referral code to unlock the Midnight Invitation deck skin for free. No purchase needed. One link per account.\n\nKing’s Table • Midnight Invitation is a cosmetic deck. For adults 18+.\n\n#KingsTable #DeckDesign #CardGame","ytTitle":"Get the Midnight Invitation deck skin for free | King’s Table","ytBody":"Black and gold, on the house. Sign in and link another player’s valid referral code to unlock the Midnight Invitation deck skin for free. No purchase needed. One link per account.\n\nKing’s Table • Midnight Invitation is a cosmetic deck. For adults 18+.\n\n#Shorts #KingsTable #DeckDesign #CardGame"},{"id":14,"tag":"house","title":"The House Pour","cn":"这杯怎么算","cat":"推荐","poster":"previews/covers/14-The-House-Pour.jpg","hook":"面向推荐人。先扣交易费和按原订单额计的 10% 平台分成，再取余额的 30%。","dur":24.27,"official":false,"pin":"An eligible purchase earns commission. Linking a code by itself only unlocks the cosmetic deck. Check Referral Program in the game for all terms.","options":[{"title":"动作样片","file":"previews/14-The-House-Pour.mp4","key":"main","wide":0,"mb":12.5}],"srt":"release/captions/14-The-House-Pour.en.srt","instagram":"30% of what? Buy the full game to unlock your code. On eligible referrals, you earn 30% of the balance after transaction fees and the platform’s 10% share of the original order total. Payouts require manual review. Refunds reverse commissions.\n\nKing’s Table • See Referral Program in the game for full terms. For adults 18+.\n\n#KingsTable #ReferralProgram","ytTitle":"How King’s Table calculates referral commission","ytBody":"30% of what? Buy the full game to unlock your code. On eligible referrals, you earn 30% of the balance after transaction fees and the platform’s 10% share of the original order total. Payouts require manual review. Refunds reverse commissions.\n\nKing’s Table • See Referral Program in the game for full terms. For adults 18+.\n\n#Shorts #KingsTable #ReferralProgram"},{"id":15,"tag":"invite","title":"Two Tables","cn":"同一封请柬，两张牌桌","cat":"推荐","poster":"previews/covers/15-Two-Tables.jpg","hook":"一封请柬讲清两件事。下桌绑码就能换肤，上桌要等符合条件的购买才计佣。","dur":17.0,"official":false,"pin":"A player can link another player’s valid code once. No purchase is needed to get the skin.","options":[{"title":"动作样片","file":"previews/15-Two-Tables.mp4","key":"main","wide":0,"mb":4.3}],"srt":"","instagram":"One code, two tables. A full-game purchase unlocks your code. A friend who signs in and links it gets the Midnight Invitation skin for free. You can earn a commission on an eligible purchase. Payouts are reviewed. Refunds reverse commissions.\n\nKing’s Table • See Referral Program in the game for full terms. For adults 18+.\n\n#KingsTable #ReferralProgram","ytTitle":"What happens when a friend links your code? | King’s Table","ytBody":"One code, two tables. A full-game purchase unlocks your code. A friend who signs in and links it gets the Midnight Invitation skin for free. You can earn a commission on an eligible purchase. Payouts are reviewed. Refunds reverse commissions.\n\nKing’s Table • See Referral Program in the game for full terms. For adults 18+.\n\n#Shorts #KingsTable #ReferralProgram"},{"id":16,"tag":"idle","title":"Fifteen Seconds","cn":"如果你什么都不做","cat":"牌局","poster":"previews/covers/16-Fifteen-Seconds.jpg","hook":"三章等待对白剪进同一局。秒表跳到 15，三位对手用便签接了四句话。","dur":13.0,"official":false,"pin":"Vanessa, Scarlett or Victoria. Whose advice would you take?","options":[{"title":"动作样片","file":"previews/16-Fifteen-Seconds.mp4","key":"main","wide":0,"mb":8.2}],"srt":"release/captions/16-Fifteen-Seconds.en.srt","instagram":"I went AFK for 15 seconds. Apparently, that was a decision.\n\nA short film using idle dialogue from three chapters of King’s Table. For adults 18+.\n\n#KingsTable #GameDetails #BluffingGame","ytTitle":"What happens if you don’t play a card? | King’s Table","ytBody":"I went AFK for 15 seconds. Apparently, that was a decision.\n\nA short film using idle dialogue from three chapters of King’s Table. For adults 18+.\n\n#Shorts #KingsTable #GameDetails #BluffingGame"},{"id":17,"tag":"demand","title":"One Request","cn":"赢了以后，别急着走","cat":"牌局","poster":"previews/covers/17-One-Request.jpg","hook":"从一条剧情分支里拿出两个选项，在选择发生之前结束。","dur":12.0,"official":false,"pin":"Rematch or one request? This choice appears on a particular story route.","options":[{"title":"动作样片","file":"previews/17-One-Request.mp4","key":"main","wide":0,"mb":6.2}],"srt":"release/captions/17-One-Request.en.srt","instagram":"The hand is over. One door says CONTINUE MATCH. The other says MAKE A DEMAND. Pick one.\n\nA cinematic take on a story branch in King’s Table. For adults 18+.\n\n#KingsTable #StoryGame #WouldYouRather","ytTitle":"You won. Which door do you open? | King’s Table","ytBody":"The hand is over. One door says CONTINUE MATCH. The other says MAKE A DEMAND. Pick one.\n\nA cinematic take on a story branch in King’s Table. For adults 18+.\n\n#Shorts #KingsTable #StoryGame #WouldYouRather"},{"id":18,"tag":"encore","title":"The Reservation","cn":"订座簿上多了一个名字","cat":"牌局","poster":"previews/covers/18-The-Reservation.jpg","hook":"三晚的座位卡把关系交给观众自己推断。第三位客人的输局计数停在零。","dur":15.0,"official":false,"pin":"What’s your opening move against an undefeated player?","options":[{"title":"动作样片","file":"previews/18-The-Reservation.mp4","key":"main","wide":0,"mb":8.5}],"srt":"release/captions/18-The-Reservation.en.srt","instagram":"First she asked for a rematch. Then she brought her sister. Now they’ve called a friend who’s never lost.\n\nOne possible story route in King’s Table, told through place cards. For adults 18+.\n\n#KingsTable #StoryGame #CardGame","ytTitle":"The third reservation has zero losses | King’s Table","ytBody":"First she asked for a rematch. Then she brought her sister. Now they’ve called a friend who’s never lost.\n\nOne possible story route in King’s Table, told through place cards. For adults 18+.\n\n#Shorts #KingsTable #StoryGame #CardGame"},{"id":19,"tag":"walk","title":"The Last Turn","cn":"最后一个街口","cat":"奇观","poster":"release/covers/19-The-Last-Turn.jpg","hook":"第一视角穿过雨夜街口。让红车驶出画面，顺着积水的倒影抬头。最后亲自推门。","dur":17.0,"official":true,"pin":"What did you notice first, the reflection or the cards?","options":[{"title":"竖版","file":"release/19-The-Last-Turn.mp4","key":"main","wide":0,"mb":47.7},{"title":"横版 17 秒","file":"release/extended/19-The-Last-Turn-Wide.mp4","wide":1,"key":"wide","mb":49.3},{"title":"竖版 4K · 60p","file":"release/extended/19-The-Last-Turn-Portrait-60p.mp4","wide":0,"key":"vertical4k","mb":270.0},{"title":"横版 4K · 60p","file":"release/extended/19-The-Last-Turn-Wide-60p.mp4","wide":1,"key":"wide4k","mb":278.7}],"srt":"","instagram":"The puddle gave it away. Look up before you turn right.\n\nA 3D promotional short inspired by King’s Table, a story-driven bluffing game. For adults 18+.\n\n#KingsTable #FantasyCity #GodotEngine","ytTitle":"Follow the cards above the rooftops | King’s Table","ytBody":"The puddle gave it away. Look up before you turn right.\n\nA 3D promotional short inspired by King’s Table, a story-driven bluffing game. For adults 18+.\n\n#Shorts #KingsTable #FantasyCity #GodotEngine"}],local=true;
+'use strict';
+const $=x=>document.getElementById(x),g=$('grid'),dlg=$('room'),v=$('player'),padded=n=>String(n).padStart(2,'0'),icon=x=>'<svg aria-hidden="true"><use href="#'+x+'"/></svg>',dur=t=>Math.floor(t/60)+':'+padded(Math.ceil(t)%60);
+const total=films.length,published=films.filter(f=>f.official).length;
+const likes=new Set();
+try{JSON.parse(localStorage.getItem('after.hours.picks')||'[]').forEach(id=>{if(films.some(f=>f.id===id))likes.add(id)})}catch{}
+let current='全部',movie,cut,stack=[],app='ig',idx=0,copyTimer;
+const names=['全部','奇观','怪谈','反转','牌局','推荐'];
+const labelMap={'成片':'正式版','全部':'全部','奇观':'城市奇观','怪谈':'酒馆怪谈','反转':'反转喜剧','牌局':'牌局剧情','推荐':'推荐计划','最爱':'已选'};
+const valid=()=>/^[A-Z0-9]{6,12}$/.test($('code').value.toUpperCase().trim());
+const creator=()=>cut.key==='creator';
+const selected=()=>films.filter(f=>current==='全部'||(current==='最爱'?likes.has(f.id):current==='成片'?f.official:f.cat===current));
+const set=(x,s)=>$(x).textContent=s;
+const reveal=(x,t)=>$(x).hidden=!t;
+const officialNote=local&&published!==total;
+function toggle(id){
+ if(likes.has(id))likes.delete(id);else likes.add(id);
+ try{localStorage.setItem('after.hours.picks',JSON.stringify([...likes]))}catch{}
+ const heart=g.querySelector('[data-pick="'+id+'"]');
+ if(heart){heart.classList.toggle('liked',likes.has(id));heart.setAttribute('aria-pressed',likes.has(id))}
+ set('nlikes',likes.size);heartState();
+ if(!dlg.open&&current==='最爱'){grid();const first=g.querySelector('.like');if(first)first.focus({preventScroll:true})}
+}
+function heartState(){
+ if(!movie)return;
+ $('like').classList.toggle('liked',likes.has(movie.id));$('like').setAttribute('aria-pressed',likes.has(movie.id));
+}
+function filter(x,scroll=false){
+ current=x;grid();
+ if(scroll)$('shelf').scrollIntoView({block:'start'});
+}
+function grid(){
+ const list=selected();
+ const tabs=names.filter(c=>c==='全部'||films.some(f=>f.cat===c));
+ if(officialNote)tabs.splice(1,0,'成片');
+ if($('nav').childElementCount===0)$('nav').innerHTML=tabs.map(c=>'<button data-cat="'+c+'">'+labelMap[c]+'</button>').join('');
+ for(const b of $('nav').children){const on=b.dataset.cat===current;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)}
+ $('saved').setAttribute('aria-pressed',current==='最爱');
+ set('total',labelMap[current]+'  /  '+padded(list.length)+' 部');
+ set('nlikes',likes.size);
+ reveal('empty',!list.length);reveal('picks',current==='最爱'&&list.length>0);
+ g.innerHTML=list.map((f,i)=>'<article class="item"><button class="card" data-id="'+f.id+'" aria-label="播放 '+padded(f.id)+' '+f.cn+'"><span class="poster"><img src="'+f.poster+'" alt="" loading="'+(i<6?'eager':'lazy')+'"><span class="jump">'+icon('play')+'</span><b>'+(officialNote?(f.official?'正式版':'动作样片'):labelMap[f.cat])+'</b><time>'+dur(f.dur)+'</time></span><span class="cap"><small>'+padded(f.id)+'</small>'+f.cn+'</span><span class="english" lang="en">'+f.title+'</span></button><button class="like'+(likes.has(f.id)?' liked':'')+'" data-pick="'+f.id+'" aria-pressed="'+likes.has(f.id)+'" aria-label="选择 '+f.cn+'">'+icon('love')+'</button></article>').join('');
+}
+function wording(){
+ clearTimeout(copyTimer);
+ const is=creator(),code=$('code').value.trim().toUpperCase(),ok=valid();
+ const creatorLine='Ad · I may earn a commission if you buy the full game through my code.\n\nMy King’s Table referral code is '+(ok?code:'…')+'. Sign in and link it to unlock the Midnight Invitation deck skin for free. No purchase needed. One link per account. Eligible orders only. Payouts are reviewed. Refunds reverse commissions.\n\nKing’s Table · For adults 18+.';
+ const msg=app==='pin'?movie.pin:app==='ig'?movie.instagram:movie.ytTitle+'\n\n'+movie.ytBody;
+ const out=is?(app==='pin'?'Ad · I may earn a commission if you buy the full game through my code. '+movie.pin:(app==='yt'?'Ad | Get the Midnight Invitation deck skin in King’s Table\n\n':'')+creatorLine+'\n\n'+(app==='yt'?'#Shorts ':'')+'#KingsTable #ReferralProgram'):msg;
+ for(const b of $('apps').children){const on=b.dataset.app===app;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)}
+ if(is)set('status',ok?'仅校验了格式。请确认是本人可用的码。切换影片或关闭窗口即清空。':'仅在本页使用，填写后可复制。请在游戏内确认推荐码有效。');
+ $('copy').disabled=is&&!ok;
+ $('copy').querySelector('span').textContent=app==='yt'?'复制标题和说明':app==='pin'?'复制评论':'复制文案';
+ set('post',out);
+}
+function change(n,play=true){
+ cut=movie.options[n];v.pause();
+ const is=creator();
+ if(!is)$('code').value='';
+ document.querySelector('.box').classList.toggle('wide',!!cut.wide);
+ $('screen').querySelector('.blur').style.backgroundImage='url("'+movie.poster+'")';
+ v.poster=cut.wide?'release/cinema/sky.jpg':movie.poster;v.src=cut.file;v.setAttribute('aria-label',movie.cn+' '+cut.title);v.load();
+ if(play)v.play().catch(()=>{});
+ Array.from($('cuts').children).forEach((b,i)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i)});
+ let note=[];
+ if(!movie.official)note.push('360 × 640 动作样片，用于看节奏。正式发布请使用终版。');
+ if(cut.key==='instrumental')note.push('此版移除人声，保留画面文字、配乐与音效。');
+ if(cut.key.endsWith('4k'))note.push('28.8 秒连续镜头。若浏览器播放不流畅，可下载后用本地播放器打开。');
+ if(is)note.push('片中提示从配文获取推荐码。文案自动保留佣金披露，此处输入只更新配文。');
+ if(movie.id===19)note.push('使用 Godot 制作的独立宣传场景。');
+ if([13,14,15].includes(movie.id))note.push('发布前请核对线上版推荐规则。');
+ if(movie.id===5)note.push('片中星级和评论为虚构情节。');
+ set('draftNote',note.join(' '));reveal('draftNote',note.length>0);
+ for(const [id,file] of [['direct',cut.file],['coverfile',movie.poster],['subtitle',movie.srt]]){
+  const a=$(id);
+  if(file){a.href=file;a.download=file.split('/').pop()}else{a.removeAttribute('href');a.removeAttribute('download')}
+ }
+ $('direct').querySelector('span').textContent=(movie.official?'下载影片':'下载样片')+' · '+cut.mb+' MB';
+ reveal('subtitle',!!movie.srt&&cut.key==='main');reveal('coverfile',!cut.wide);
+ reveal('realCode',is);
+ wording();
+}
+function show(){
+ movie=stack[idx];$('code').value='';
+ set('filmTitle',movie.cn);set('filmEN',movie.title);set('desc',movie.hook);
+ set('filmID','Nº '+padded(movie.id)+'   /   '+labelMap[movie.cat]+'   ·   '+(movie.official?'正式版':'动作样片'));
+ heartState();
+ $('cuts').classList.toggle('four',movie.options.length===4);
+ $('cuts').innerHTML=movie.options.map((q,i)=>'<button data-cut="'+i+'">'+q.title+'</button>').join('');
+ reveal('cuts',movie.options.length>1);
+ if(!dlg.open)dlg.showModal();
+ document.querySelector('.copy-area').scrollTop=0;dlg.scrollTop=0;
+ change(0);
+ $('nextbtn').disabled=$('prev').disabled=stack.length<2;
+}
+function start(id,all=false,continuous=false){
+ stack=all?films:selected();idx=stack.findIndex(m=>m.id===id);if(idx<0)idx=0;
+ if(!stack.length)return;
+ $('auto').checked=continuous;app='ig';show();
+}
+function step(d){idx=(idx+d+stack.length)%stack.length;show()}
+function closeRoom(){v.pause();v.removeAttribute('src');v.load();$('code').value='';set('post','');if(current==='最爱')grid()}
+function savePicks(){
+ const list=films.filter(f=>likes.has(f.id));
+ const lines=['King’s Table · After Hours',''].concat(list.map(f=>padded(f.id)+'  '+f.cn+' / '+f.title+'  ['+(f.official?'正式版':'动作样片')+']\n'+f.options[0].file+'\n\n'+f.instagram+'\n'));
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='Kings-Table-Selections.txt';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500);
+}
+async function copy(){
+ const s=$('post').textContent;
+ if($('copy').disabled||!s)return;
+ let ok=false;
+ try{await navigator.clipboard.writeText(s);ok=true}catch{}
+ if(!ok){
+  const sel=getSelection(),r=document.createRange();r.selectNodeContents($('post'));sel.removeAllRanges();sel.addRange(r);
+  try{ok=document.execCommand('copy')}catch{}
+  if(ok)sel.removeAllRanges();
+ }
+ const txt=$('copy').querySelector('span');txt.textContent=ok?'已复制':'请按 Ctrl + C 复制已选文案';
+ copyTimer=setTimeout(wording,2600);
+}
+$('hero').onclick=()=>start(19,true);
+$('roll').onclick=()=>start(1,true,true);
+$('saved').onclick=()=>filter(current==='最爱'?'全部':'最爱',true);
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)filter(b.dataset.cat)};
+$('saveList').onclick=savePicks;
+g.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.pick?toggle(+b.dataset.pick):start(+b.dataset.id)};
+$('like').onclick=()=>toggle(movie.id);
+$('prev').onclick=()=>step(-1);$('nextbtn').onclick=()=>step(1);
+$('closebtn').onclick=()=>dlg.close();
+dlg.addEventListener('close',closeRoom);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(['INPUT','VIDEO','TEXTAREA'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+v.addEventListener('ended',()=>{if($('auto').checked&&idx+1<stack.length)step(1)});
+$('apps').onclick=e=>{const b=e.target.closest('button');if(!b)return;app=b.dataset.app;wording()};
+$('cuts').onclick=e=>{const b=e.target.closest('button');if(b)change(+b.dataset.cut)};
+$('code').addEventListener('input',wording);
+$('copy').onclick=copy;
+set('summary',officialNote?total+' 部可播放  /  '+published+' 部正式版  ·  '+(total-published)+' 部动作样片'+(total<19?'  ·  '+(19-total)+' 部制作中':''):(published===19?'十九部酒馆短片  ·  英语版':published+' 部已完成短片  ·  英语版'));
+set('footer',officialNote?'动作样片仅供选片，发布请用正式版。刷新查看进度。':'宣传动画  ·  竖屏 9∶16  ·  立体声');
+grid();
+</script>
+</body>
+</html>

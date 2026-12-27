@@ -1,0 +1,15 @@
+1
+00:00:02,546 --> 00:00:03,655
+Need a little hint?
+
+2
+00:00:04,647 --> 00:00:06,012
+Just don’t expect a hint.
+
+3
+00:00:06,763 --> 00:00:08,192
+Take your time.
+
+4
+00:00:08,831 --> 00:00:10,410
+Even I’m getting impatient!

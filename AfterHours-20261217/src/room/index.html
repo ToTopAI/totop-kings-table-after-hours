@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>King’s Table · After Hours 选片室</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" width="0" height="0"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.4a1.1 1.1 0 0 1 1.65-.95L21.1 11a1.16 1.16 0 0 1 0 2L8.45 20.55a1.1 1.1 0 0 1-1.65-.95Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="club" viewBox="0 0 48 48"><path d="M3 32a21 21 0 0 1 42 0L24 42ZM8 29a16.2 16.2 0 0 1 32 0M24 42V12M24 42l-9-28m9 28L7 22m17 20 9-28m-9 28 17-20M24 42 5 30m19 12 19-12M2 45h44M1 34l10 6m36-6-10 6"/></symbol>
+<symbol id="love" viewBox="0 0 24 24"><path d="M12 20.7 3.6 12a5.9 5.9 0 1 1 8.4-8 5.9 5.9 0 1 1 8.4 8Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="14" rx="2.5"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+</defs></svg>
+<div id="view">
+<header class="zone">
+<a href="#" class="brand"><svg><use href="#club"/></svg>King’s Table</a>
+<nav><a href="#shelf">全部短片</a><a id="plan" href="@@RELEASE@@social-copy.md" target="_blank">发布文案</a>
+<button class="saved" id="saved"><svg><use href="#love"/></svg><span>已选</span><b id="nlikes">0</b></button></nav>
+</header>
+<section class="hero">
+<div class="panorama" role="img" aria-label="雨夜楼顶，十四张玫瑰牌环绕着一朵金边玫瑰"></div>
+<div class="zone">
+<div class="scene">
+<div class="label">KING’S TABLE <i></i> SHORT FILMS</div>
+<h1>After <em>Hours</em></h1>
+<div class="summary" id="summary"></div>
+<div class="actions"><button class="start" id="hero"><svg><use href="#play"/></svg>最后一个街口</button>
+<button id="trailer" hidden class="teaser">总预告 <span>30″</span></button>
+<button class="hero2" id="roll" aria-label="连续放映">连播<svg><use href="#next"/></svg></button></div>
+</div>
+</div></section>
+<main id="shelf" class="zone">
+<div class="filters"><div id="nav"></div><div id="total"></div></div>
+<div id="picks" hidden><span>可分别选取不同版本，记录仅在本机保存</span><button id="saveList"><svg><use href="#dl"/></svg>导出选片单</button></div>
+<div class="grid" id="grid"></div>
+<div id="empty" hidden>点影片右上角的心形，把喜欢的短片收在这里。</div>
+</main>
+<footer class="zone"><span>King’s Table <b>·</b> 18+</span><div id="footer"></div><a href="#">返回顶部 ↑</a></footer>
+</div>
+<dialog id="room" aria-labelledby="filmTitle">
+<div class="box">
+<div class="screen" id="screen">
+<div class="blur"></div>
+<video id="player" controls playsinline preload="metadata" controlslist="noremoteplayback"></video>
+</div>
+<div class="info">
+<div class="bar">
+<div class="label" id="filmID"></div>
+<button id="like" class="dim" aria-label="加入或移出选片单"><svg><use href="#love"/></svg></button>
+<button id="closebtn" class="dim" aria-label="关闭视频"><svg><use href="#close"/></svg></button>
+</div>
+<div class="copy-area">
+<div class="title-line"><h2 id="filmTitle"></h2><div id="filmEN" lang="en"></div></div>
+<p id="desc"></p>
+<div id="cuts" class="tabs"></div>
+<div id="chapters" aria-label="第十九条片段" role="group" hidden>
+<button data-beat="0">街口</button><button data-beat="1">牌阵</button><button data-beat="2">推门</button><button data-beat="3">听爵士</button>
+</div>
+<div class="downloads"><a id="direct" class="mainfile" download><svg><use href="#dl"/></svg><span></span></a><a id="coverfile" download>封面</a><button id="cc" aria-pressed="false" type="button" hidden>显示英文字幕</button><a id="subtitle" download>下载 SRT</a></div>
+<div id="draftNote"></div>
+<details id="street" hidden><summary>走进这条街 · Windows 体验版</summary>
+<p>打开本地目录里的 <strong>Cinema.cmd</strong>，用 3D 场景实时重放 49 秒横版。空格暂停或重播，数字 4 跳到爵士乐，5 跳到桌上玫瑰。</p>
+<p>想自己走，请用 <strong>Play.cmd</strong> 或轻量版 <strong>Lite.cmd</strong>。按 P 接管视角，WASD 移动，鼠标转头。走近门把手或按 E 推门。Esc 退出。</p>
+<div><a id="winfolder" target="_blank">打开本地目录 ↗</a><a id="winbuild" download>独立压缩包 ↓</a></div>
+</details>
+<div id="realCode" hidden>
+<label for="code">创作者本人的有效推荐码</label>
+<input type="text" id="code" autocapitalize="characters" autocomplete="off" maxlength="12" spellcheck="false" placeholder="6–12 位英文字母或数字">
+<small id="status"></small>
+</div>
+<section class="captions">
+<div id="apps" class="tabs"><button data-app="ig">Instagram</button><button data-app="yt">YouTube</button><button data-app="pin">置顶评论</button></div>
+<p lang="en" id="post" tabindex="0"></p>
+<button id="copy" aria-live="polite"><svg><use href="#ico-copy"/></svg><span>复制文案</span></button>
+</section>
+</div>
+<div class="transport">
+<button aria-label="上一条" id="prev"><svg><use href="#back"/></svg></button>
+<label for="auto"><input type="checkbox" id="auto"><i></i>连播</label>
+<button id="nextbtn">下一条<svg><use href="#next"/></svg></button>
+</div>
+</div>
+</div>
+</dialog>
+<script>const films=@@DATA@@,local=@@LOCAL@@,trailer=@@PROMO@@;@@SCRIPT@@</script>
+</body>
+</html>
