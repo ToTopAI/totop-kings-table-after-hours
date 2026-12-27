@@ -20,18 +20,28 @@ python archive/restore.py --set screen
 
 [第 19 条 Windows 独立体验包](https://github.com/ToTopAI/totop-kings-table-after-hours/releases/download/project-v1.0.0/19-The-Last-Turn-Player-Win64.zip)　·　[制作工程、声音与街景](https://github.com/ToTopAI/totop-kings-table-after-hours/releases/tag/project-v1.0.0)　·　[可走场景说明](AfterHours-20261217/play/win64/README.md)
 
+[ProRes 母版与干净底片](https://github.com/ToTopAI/totop-kings-table-after-hours/releases/tag/masters-v1.0.0)
+
 恢复单组时使用下表中的名称，例如 `python archive/restore.py --set studio,street`。不指定分组时仅恢复放映版。所有已发布分组均可用 `--set all` 一次还原。
 
-| 分组 | 主要内容 | 原始路径数 |
-| --- | --- | ---: |
-| screen | 放映页、海报、视频和版本别名 | 146 |
-| studio | 三维镜头、Blender 剪辑工程、分轨和美术资源 | 773 |
-| street | 第 19 条的独立街景、相机和播放器 | 554 |
-| edit | 剪辑、中间层与历史版本 | 577 |
-| capture | 实时演出的原始录制 | 1,041 |
-| tests | 试片、预览帧与检查记录 | 10,534 |
+| 分组 | 主要内容 | 文件数 | 首次下载 | 默认还原占用 | 硬链接还原占用 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| screen | 放映页、海报、视频和版本别名 | 146 | 1.52 GiB | 3.26 GiB | 1.54 GiB |
+| studio | 三维镜头、Blender 剪辑工程、分轨和美术资源 | 773 | 1.55 GiB | 3.00 GiB | 2.47 GiB |
+| street | 第 19 条的独立街景、相机和播放器 | 554 | 1.51 GiB | 1.96 GiB | 1.67 GiB |
+| edit | 剪辑、中间层与历史版本 | 577 | 6.95 GiB | 7.09 GiB | 7.00 GiB |
+| capture | 实时演出的原始录制 | 1,041 | 11.38 GiB | 11.39 GiB | 11.38 GiB |
+| tests | 试片、预览帧与检查记录 | 10,534 | 4.18 GiB | 3.56 GiB | 3.53 GiB |
+| masters | ProRes 母片、干净画面和 edit/coda 同名引用 | 32 | 42.69 GiB | 68.21 GiB | 42.69 GiB |
+| **all** | 所有已发布分组 | 13,657 | 67.24 GiB | 98.47 GiB | 68.99 GiB |
 
-分组间共用相同文件，恢复程序会自动找到所需附件。母版可按需单独取用，使用 --link-duplicates 可避免为相同的剪辑引用多占约 25.5 GiB。按镜头取用时可以加 `--match "*19-The-Last-Turn*"`。剪辑工程需要关联的母片和分轨，请保留目录相对位置。
+表中按空目录首次恢复估算。部分附件由多个分组共用，合计已去重。磁盘还需留出临时下载及文件系统所占的空间。剪辑时请保留母片和分轨的相对位置。
+
+**只取一条母片**　例如恢复《最后一个街口》的 60 帧竖版，用以下命令即可。末尾加 `--list` 会先列出分卷，不下载文件。
+
+~~~sh
+python archive/restore.py --set masters --match "*/masters/19-The-Last-Turn-Portrait-60p.mov"
+~~~
 
 已下载附件可集中放在一个目录，再加 `--from-dir 附件目录` 离线还原。默认按原始路径复制文件，现有内容不一致时会停止。加入 `--link-duplicates` 可节省重复存储，硬链接文件会共享后续修改。
 
